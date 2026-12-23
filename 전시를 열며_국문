@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>작품 설명 - 작품 제목</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      line-height: 1.7;
+      color: #111;
+      background-color: #fff;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .meta { font-size: 14px; color: #666; margin-bottom: 32px; }
+    .description { font-size: 16px; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h1>작품 제목</h1>
+  <div class="meta">작가명 | 2026 | 캔버스에 유채, 100×80cm</div>
+  <div class="description">
+    여기에 작품 설명 텍스트를 입력합니다.
+    엔터를 치면 줄바꿈이 그대로 적용됩니다.
+  </div>
+</body>
+</html>
