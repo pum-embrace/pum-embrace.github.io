@@ -63,4 +63,156 @@
       background-color: #D9D9D9;
       border: none;
       color: #000000;
-      font-family: 'BookkMyung
+      font-family: 'BookkMyungjo', serif;
+      font-weight: 300;
+      font-size: clamp(18px, 3.4vw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lang-btn:hover {
+      background-color: #c7c7c7;
+    }
+
+    .lang-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 선택된 현재 언어의 패널만 표시 */
+    .lang-panel {
+      display: none;
+    }
+
+    .lang-panel.active {
+      display: block;
+    }
+
+    /* 제목 스타일 */
+    .label-title {
+      font-family: 'Cafe24Moyamoya', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: clamp(36px, 9.1vw, 64px);
+      line-height: 1.2;
+      color: #000000;
+      margin-bottom: clamp(40px, 10vw, 72px);
+    }
+
+    /* 본문 스타일 */
+    .label-body {
+      font-family: 'BookkMyungjo', serif;
+      font-weight: 300;
+      font-size: clamp(16px, 3.4vw, 24px);
+      line-height: 2.08;
+      color: #000000;
+      word-wrap: break-word;
+    }
+
+    .label-body p {
+      margin-bottom: 1.6em;
+    }
+
+    .label-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 중국어/일본어는 단어 단위 줄바꿈 해제 */
+    [lang="zh"] .label-body,
+    [lang="ja"] .label-body {
+      word-break: normal;
+    }
+  </style>
+</head>
+<body>
+  <main class="label-container">
+    <!-- 우측 상단 언어 전환 동그라미 버튼 -->
+    <div class="lang-switcher" id="langSwitcher"></div>
+
+    <!-- 1. 한국어 (KO) -->
+    <article class="lang-panel active" id="panel-ko" lang="ko">
+      <h1 class="label-title">전시를 열며</h1>
+      <div class="label-body">
+        <p>‘품’이라는 소리에는 두 뜻이 담겨 있습니다. 하나는 누군가를 안아 들이는 가슴이고, 다른 하나는 사람의 됨됨이와 격을 이르는 품(品)입니다. 상대를 품어 들이면서도 서로의 격을 온전히 지키는 일 , 그것이 예(禮)입니다.</p>
+        <p>예는 오랫동안 지켜야 할 형식으로 여겨졌지만, 그 본래 자리는 사람과 사람 사이였습니다. 충(忠)은 함께 사는 이들에게 마음을 다하는 일이고, 효(孝)는 나를 있게 한 뿌리를 기억하는 일입니다. 두 마음은 예를 통해 일상의 만남 속에서 모습을 드러냈습니다.</p>
+        <p>오늘날의 예는 어떤 모습이어야 할까요? 이 전시는 그 실마리를 아르헨티나 탱고에서 찾습니다. 고향을 떠난 이민자들이 낯선 땅의 이웃과 어울리며 빚어낸 이 춤은 눈빛으로 청하는 데서 시작합니다. 두 사람은 서로 편안한 만큼만 다가가 안고, 제안과 응답을 주고받으며 춤을 완성합니다.</p>
+        <p>이 전시는 전통의 예를 그대로 되살리기보다 서로 다른 문화가 함께 나눌 수 있는 예를 찾고자 합니다. 그 길에서 여러분도 누군가를 품는 한 걸음을 내디뎌 보시기 바랍니다.</p>
+      </div>
+    </article>
+
+    <!-- 2. 중국어 (ZH) -->
+    <article class="lang-panel" id="panel-zh" lang="zh">
+      <h1 class="label-title">前言</h1>
+      <div class="label-body">
+        <p>韩语中的“품”（pum）一音，兼有双重含义：一是拥人入怀的胸怀，二是关乎为人与格调的“品”。将对方拥入怀中，同时保全彼此的格调，这便是“礼”。</p>
+        <p>长久以来，礼常被视为必须恪守的规矩与形式，但其本源却在于人与人之间。忠，是对共同生活的人们尽心尽意；孝，是不忘自身生命的根源。这两种心意皆通过礼，在日常的相处中得以显现。</p>
+        <p>今日的礼，应当是何种模样？本展尝试从阿根廷探戈中寻找答案。远离故土的移民在陌生的土地上与邻人交融，孕育出这一舞蹈。它始于以目光相邀，两人在彼此自在的距离内靠近、相拥，在引导与回应的往来之间，共同完成一支舞。</p>
+        <p>与其原样复现传统之礼，本展更希望探寻不同文化皆可共享的礼。愿您在这段旅程中，亦能迈出拥人入怀的一步。</p>
+      </div>
+    </article>
+
+    <!-- 3. 일본어 (JA) -->
+    <article class="lang-panel" id="panel-ja" lang="ja">
+      <h1 class="label-title">開催にあたって</h1>
+      <div class="label-body">
+        <p>韓国語の「품（プム）」という音には、二つの意味があります。ひとつは、誰かを抱き寄せる「ふところ」。もうひとつは、人柄や品格を表す「品」です。相手をふところに迎え入れながら、互いの品格をそのままに守ること。それが「礼」です。</p>
+        <p>礼は長いあいだ、守るべき形式と考えられてきました。しかし、その本来の居場所は、人と人とのあいだにありました。「忠」とは、ともに生きる人々に真心を尽くすこと。「孝」とは、今の自分をあらしめた根源を忘れないことです。この二つの心は礼を通して、日々の出会いのなかに表れてきました。</p>
+        <p>今日の礼は、どのような姿であるべきでしょうか。本展では、その手がかりをアルゼンチン・タンゴに求めます。故郷を離れた移民たちが、見知らぬ土地で隣人と交わりながら生み出したこの踊りは、まなざしで相手を誘うことから始まります。二人は互いに心地よいと感じる距離まで歩み寄って抱き合い、問いかけと応答を交わしながら、ともに踊りをつくり上げていきます。</p>
+        <p>本展は、伝統的な礼をそのまま再現するのではなく、異なる文化がともに分かち合える礼を探る試みです。この展示をめぐりながら、皆さまも誰かをふところに迎え入れる一歩を踏み出してみてください。</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const buttonsByLang = {
+      ko: [
+        { target: 'zh', label: '中' },
+        { target: 'ja', label: '日' }
+      ],
+      zh: [
+        { target: 'ko', label: '한' },
+        { target: 'ja', label: '日' }
+      ],
+      ja: [
+        { target: 'ko', label: '한' },
+        { target: 'zh', label: '中' }
+      ]
+    };
+
+    const titlesByLang = {
+      ko: '전시를 열며',
+      zh: '前言',
+      ja: '開催にあたって'
+    };
+
+    function setLanguage(lang) {
+      // 모든 패널 숨기고 선택한 언어만 표시
+      document.querySelectorAll('.lang-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.getElementById(`panel-${lang}`).classList.add('active');
+
+      // 문서 언어 및 브라우저 탭 제목 변경
+      document.documentElement.lang = lang;
+      document.title = titlesByLang[lang];
+
+      // 우측 상단 버튼 구성 업데이트
+      const switcher = document.getElementById('langSwitcher');
+      switcher.innerHTML = '';
+      buttonsByLang[lang].forEach(btnInfo => {
+        const btn = document.createElement('button');
+        btn.className = 'lang-btn';
+        btn.type = 'button';
+        btn.textContent = btnInfo.label;
+        btn.onclick = () => setLanguage(btnInfo.target);
+        switcher.appendChild(btn);
+      });
+    }
+
+    // 초기 화면 한국어로 설정
+    setLanguage('ko');
+  </script>
+</body>
+</html>
